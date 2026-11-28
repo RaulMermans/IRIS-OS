@@ -5,7 +5,7 @@
 **A personal AI operating system that answers one question every morning:
 _what needs my attention today?_**
 
-It collects context from calendar, email, tasks, projects, relationships and memory. It decides what deserves attention, coordinates a team of bounded specialist agents, and only acts through governed, verifiable, recoverable actions under explicit human approval. *IRIS: It Runs Itself, Somehow.*
+IRIS is designed to collect context from calendar, email, tasks, projects, relationships and memory. It decides what deserves attention, coordinates a team of bounded specialist agents, and only acts through governed, verifiable, recoverable actions under explicit human approval. *IRIS: It Runs Itself, Somehow.*
 
 ![Status: public architecture edition](https://img.shields.io/badge/status-public%20architecture%20edition-555) ![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey) ![Private system: controlled mode, no live side effects](https://img.shields.io/badge/private%20system-controlled%20mode-2f6f4f)
 
@@ -17,7 +17,7 @@ It collects context from calendar, email, tasks, projects, relationships and mem
 
 ---
 
-> **Public repository scope.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
+> **Public architecture edition — updated 28 November 2026.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
 
 ## Why it exists
 
@@ -179,21 +179,43 @@ The full machine-readable version is in [`examples/`](examples/). Every name, ti
 
 ## Technical stack
 
-TypeScript monorepo (pnpm + Turborepo) · React + Vite UI · Fastify control plane · Zod runtime contracts · PostgreSQL (Kysely) durable storage with an in-memory adapter · Model Context Protocol (MCP) as the connector boundary · isolated Python multi-agent worker (CrewAI) · local inference through [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) · LangGraph behind an experimental runtime seam (not in production) · Vitest and Playwright (including visual regression) · Vercel.
+TypeScript monorepo (pnpm + Turborepo) · React + Vite UI · Fastify control plane · Zod runtime contracts · PostgreSQL (Kysely) durable storage with an in-memory adapter · Model Context Protocol (MCP) as the connector boundary · isolated Python multi-agent worker (CrewAI) · bounded local inference, with [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) as the shared infrastructure direction · LangGraph behind an experimental runtime seam (not in production) · Vitest and Playwright (including visual regression) · Vercel.
 
-## Current status
+## Current status — 28 November 2026
 
-The private system is past its V1 architecture freeze and through a series of executive-layer, evaluation and decision-surface sprints. Everything below runs in **controlled mode**: one global policy blocks every live external side effect (email, calendar, Slack, GitHub), and no live provider has ever been enabled.
+IRIS has progressed from a controlled architecture demonstrator to an authenticated, persistent private desktop pilot with real local model reasoning. Read-only research and governed memory have been exercised through the application; unrestricted external writes and autonomous operation are not enabled.
 
-| State | What |
+| Area | Evidence and limitations |
 | --- | --- |
-| **Implemented and evaluated** | Attention pipeline · Executive Policy and durable P0–P3 queue · POLARIS Supervisor routing · team runs with competence contracts · governed actions with approval, verification and recovery · durable, resumable work (two-process restart tests) · GPA adaptive execution (deterministic evaluator) · Shadow Mode runtime evaluation · trace contract and Agent Galaxy state projection |
-| **Implemented, controlled / partial** | Human decision surface over Slack (governed-action approvals only; alert and digest delivery partial) · runtime skills (one production-ready, nine evaluation-only) · learning candidates (no promotion workflow) · semantic memory (not yet wired into the executive layer) · local inference via HALO |
-| **Not production-enabled** | All live external side effects · the LangGraph agent runtime · model-backed planner and L2 evaluator (seams exist, no provider wired) |
-| **Planned** | Department-level delegation (contract only; refused at runtime) · "request changes" automatically replanning a proposal · secure artifact links from chat surfaces |
-| **Unverified** | Hosted CI and a live Slack smoke test for the latest work · accuracy on independent operator labels · model runtime on the target local hardware |
+| **Ask IRIS** | Natural-language entry point with local reasoning, scoped context, specialist research and explicit clarification or refusal. English and Spanish workflows exercised. |
+| **Specialist missions** | Operator-submitted research, authorized document discovery, evidence-grounded synthesis and persistent mission results exercised in the private pilot. Findings distinguish observed evidence from unsupported conclusions. |
+| **Adaptive execution** | Restrictive route admission, bounded discovery and shared in-process inference admission evaluated. Independent routing qualification and full recovery coverage remain incomplete. |
+| **Governed memory** | Human-approved, scoped memory can inform later conversations and specialist synthesis. Bilingual recall, supersession and service-restart persistence exercised on the installed pilot. Memory remains historical context, not fresh evidence or authority. |
+| **Memory quality** | Paired real-model evaluation completed but missed utility and safety targets. Hybrid semantic retrieval remains unqualified and disabled; missing-memory routing needs refinement. |
+| **Durability and oversight** | Persistent operational storage, resumable missions, traceable results and approval boundaries. Earlier controlled team and action evaluations remain distinct from live local pilot evidence. |
+| **Runtime boundaries** | IRIS owns its agents, policies and execution lifecycle. Local model inference is bounded; complete migration to HALO-mediated inference is not claimed. |
+| **Not production-qualified** | General autonomous multi-agent execution, live external mutations, independent operator evaluation, full restart-suite closure and sustained operation at scale. |
 
-Maturity by capability, on a 0–6 evidence scale: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md).
+### How a request moves through IRIS
+
+```mermaid
+flowchart LR
+  U[Ask IRIS] --> A[Authorized route admission]
+  A --> R[Bounded local reasoning]
+  A --> M[Specialist research mission]
+  A --> C[Clarify or refuse]
+  K[(Reviewed scoped memory)] -. historical context .-> R
+  K -. historical context .-> M
+  M --> D[Authorized document reads]
+  D --> V[Evidence validation]
+  V --> S[Grounded synthesis]
+  R --> H[Persistent conversation history]
+  S --> H
+```
+
+The system separates model reasoning, evidence retrieval, memory admission and action authorization. A model cannot grant itself access or turn remembered content into verified evidence. The full runtime, rules, prompts, integrations and data remain private.
+
+Maturity by capability and current qualification limits: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md).
 
 ## Repository layout
 
