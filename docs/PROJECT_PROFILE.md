@@ -1,53 +1,48 @@
-# Project profile
+# Project profile — 28 November 2026
 
-A one-page maturity statement for the private IRIS system, using the evidence scale below. Updated with each public sync.
+IRIS is a personal AI operating system with a deterministic authority layer, bounded local model reasoning, specialist agents and governed memory. Its full implementation remains private.
 
-**Evidence scale:** 0 Missing · 1 Researched · 2 Canonicalized · 3 Specified · 4 Implemented · 5 Evaluated · 6 Production proven
+**Evidence scale:** 0 Missing · 1 Researched · 2 Canonicalized · 3 Specified · 4 Implemented · 5 Evaluated within a stated boundary · 6 Production proven.
 
-| | |
+| Dimension | Current evidence |
 | --- | --- |
-| **Architecture** | Deterministic control plane with bounded model seams; isolated agent worker; MCP connector boundary; PostgreSQL durable state |
-| **Current target maturity** | Controlled-mode personal operating system: every path runs, live external side effects stay disabled deployment-wide |
-| **Last synced** | Private state as of October 2026 (Sprint 22F.2) |
+| Architecture | Deterministic control plane, isolated agent worker, MCP capability boundary, persistent operational storage |
+| Current stage | Authenticated private desktop pilot with real local inference and bounded read-only missions |
+| Last sanitized sync | 28 November 2026 |
+| External side effects | Live mutations remain disabled; controlled action tests are not production evidence |
 
-## Required capabilities
+## Capability maturity
 
-| Capability | Evidence | Note |
-| --- | --- | --- |
-| Attention pipeline (collect → filter → dedupe → score → band → synthesize → validate) | 5 | Deterministic scenario suites |
-| Executive Policy + P0–P3 prioritized durable queue | 5 | Eval pack labels were written with the policy spec: a regression gate, not independent labels |
-| Supervisor routing to existing authorities | 5 | Same caveat |
-| Governed actions (propose → authorize → approve → execute → verify → recover) | 5 | Controlled mode only |
-| Durable, resumable work with leases | 5 | Two-process PostgreSQL restart tests |
-| Agent competence contracts | 5 | Positive and negative evals per role |
-| Trace contract and truthful UI projection | 5 | |
-| Memory: episodic records | 4 | |
-| Memory: semantic (reviewed facts) | 3 | Proposal-only write path exists; executive reader port not wired in production |
+| Capability | Evidence tier | Scope and constraint |
+| --- | ---: | --- |
+| Attention pipeline and executive policy | 5 | Controlled deterministic evaluations |
+| Durable work and governed actions | 5 | Controlled recovery and approval scenarios |
+| Specialist competence and team coordination | 5 | Controlled evaluations; not general autonomous live team qualification |
+| Authenticated local desktop and persistent state | 5 | Installed private pilot exercised |
+| Direct local reasoning and conversation | 5 | English and Spanish workflows exercised |
+| Capability-aware routing and bounded discovery | 5 | Isolated real-model regressions and selected installed workflows; independent qualification outstanding |
+| Evidence-grounded specialist synthesis | 5 | Authorized document research and bounded mission results exercised |
+| Shared inference admission within IRIS | 5 | Isolated qualification; no machine-wide scheduling claim |
+| Governed memory capture, review and recall | 5 | Installed approval, cross-session bilingual recall and supersession exercised |
+| Historical memory in specialist synthesis | 5 | Installed mission exercised; distinct from current source evidence |
+| Memory utility and safety | 4 | Paired real-model evaluation missed targets; general utility and safety qualification not established |
+| Hybrid semantic retrieval | 4 | Implemented but disabled and unqualified |
+| Operational restart recovery | 5 | Selected conversation, mission and memory recovery scenarios; broader restart suite incomplete |
+| Evaluation and learning candidates | 5 | Controlled regression and trajectory evaluations; independent labels remain limited |
+| General team delegation and autonomous execution | 3 | Broader live routing and autonomous authority not qualified |
+| Shared HALO integration | 4 | Architectural direction and integration work; complete migration not established |
+| External production operation | 0 | Not claimed |
 
-## Conditional capabilities
+## Latest evaluation
 
-| Capability | Evidence | Note |
-| --- | --- | --- |
-| Runtime skills (procedural memory) | 4 | One skill production-ready, nine evaluation-only |
-| GPA adaptive execution (retry, reassign, replan, escalate) | 5 | L1 deterministic evaluator; L2 seam has no provider wired |
-| Shadow Mode runtime evaluation | 5 | 77-case corpus; sparse independent operator labels |
-| Human decision surface (Slack transport) | 4 | Controlled transport only; partial |
-| Governed learning loop | 4 | Candidates only; no promotion workflow |
-| Department / team delegation | 3 | Target kind in the contract; refused at runtime |
-| Alternative agent runtime (LangGraph) | 3 | Experimental spike behind a seam; not production |
-| Local inference via HALO | 4 | Integration exists; no model runtime verified on target hardware |
+The November pilot demonstrates real local reasoning, read-only specialist missions, persistent results and operator-approved memory. Selected memory workflows succeeded across conversations and service restart, including corrected knowledge replacing superseded records.
 
-## Evidence state
+The broader paired memory evaluation did not meet its recall, utility and safety targets. Hybrid retrieval remains disabled. Adaptive routing improved in controlled regressions but independent operator evaluation and complete recovery-suite acceptance remain open. No model is allowed to widen its own tool authority.
 
-Nothing is at level 6. No live external provider has ever been enabled, hosted CI and a live Slack smoke test have not been run for the latest work, and accuracy figures come from small, partly self-authored labelled sets.
+## Remaining gaps
 
-## Known gaps
+Independent routing and agent-quality evaluation; memory safety and utility; complete authenticated recovery-suite coverage; broader live team qualification; sustained operation; production external-action approval and verification.
 
-- "Request changes" can't restart the originating work item yet; the old proposal is rejected and the outcome says so.
-- Realized human-gate recall in Shadow is 0/4 observed cases (the policy disposition detects 4/4, but the decision controls were not exercised). This blocks the next sprint.
-- No secure artifact links in chat surfaces until IRIS has authenticated browser sessions.
-- Planner is deterministic; model-backed planning is a bounded seam with no provider.
+The evidence is maintained by the project, not independently audited. No capability is rated production proven.
 
-## Production limitations
-
-All live external side effects (email, calendar, Slack, GitHub) are blocked by one global policy. Production autonomy additionally requires a live Slack smoke test, hosted deployment evidence and an independently labelled evaluation set.
+**Public boundary:** source code, production policies, prompts, retrieval heuristics, credentials, integration configuration, host information and personal data remain private. All public examples and UI captures are synthetic.
