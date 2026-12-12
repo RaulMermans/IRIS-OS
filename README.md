@@ -17,7 +17,7 @@ IRIS is designed to collect context from calendar, email, tasks, projects, relat
 
 ---
 
-> **Public architecture edition — updated 28 November 2026.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
+> **Public architecture edition — updated 12 December 2026.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
 
 ## Why it exists
 
@@ -181,7 +181,7 @@ The full machine-readable version is in [`examples/`](examples/). Every name, ti
 
 TypeScript monorepo (pnpm + Turborepo) · React + Vite UI · Fastify control plane · Zod runtime contracts · PostgreSQL (Kysely) durable storage with an in-memory adapter · Model Context Protocol (MCP) as the connector boundary · isolated Python multi-agent worker (CrewAI) · bounded local inference, with [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) as the shared infrastructure direction · LangGraph behind an experimental runtime seam (not in production) · Vitest and Playwright (including visual regression) · Vercel.
 
-## Current status — 28 November 2026
+## Physical pilot baseline — 28 November 2026
 
 IRIS has progressed from a controlled architecture demonstrator to an authenticated, persistent private desktop pilot with real local model reasoning. Read-only research and governed memory have been exercised through the application; unrestricted external writes and autonomous operation are not enabled.
 
@@ -216,6 +216,21 @@ flowchart LR
 The system separates model reasoning, evidence retrieval, memory admission and action authorization. A model cannot grant itself access or turn remembered content into verified evidence. The full runtime, rules, prompts, integrations and data remain private.
 
 Maturity by capability and current qualification limits: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md).
+
+### Engineering update — 11 December 2026
+
+The private implementation has progressed toward a more usable, evidence-aware conversational workspace.
+
+| Capability | Development status |
+| --- | --- |
+| Context selection | Optional explicit source references and attachment support; authorization remains server-owned and is rechecked. |
+| Request integrity | Request identity is bound to the accepted inputs; changed retries are refused rather than silently reinterpreted. |
+| Evidence transparency | Partial attachment analysis is disclosed; source provenance and reading experience are clearer. |
+| Work continuity | Source-library, work-stage and artifact-continuity refinements implemented. |
+| Retrieval evaluation | Bilingual lexical baseline evaluated; semantic and hybrid comparison paths prepared but not yet qualified. |
+| Product readiness | Partial qualification only; full installed-product acceptance and broader live evaluation remain incomplete. |
+
+These are sanitized development milestones, not a claim of independent evaluation or unrestricted autonomy. The November desktop pilot is the earlier physical baseline. Personal data, actual integrations, private execution policies and raw qualification records remain outside this public edition.
 
 ## Repository layout
 
