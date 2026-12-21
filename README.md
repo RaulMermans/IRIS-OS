@@ -2,12 +2,11 @@
 
 # IRIS OS
 
-**A personal AI operating system that answers one question every morning:
-_what needs my attention today?_**
+**A personal AI operating system for attention, reasoning and governed execution.**
 
-IRIS is designed to collect context from calendar, email, tasks, projects, relationships and memory. It decides what deserves attention, coordinates a team of bounded specialist agents, and only acts through governed, verifiable, recoverable actions under explicit human approval. *IRIS: It Runs Itself, Somehow.*
+IRIS brings personal and work context into one evidence-aware workspace. It prioritizes attention, answers questions, coordinates specialist agents and prepares governed actions. Local inference, explicit permissions, durable state and independent verification form the system's execution boundary.
 
-![Status: public architecture edition](https://img.shields.io/badge/status-public%20architecture%20edition-555) ![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey) ![Private system: controlled mode, no live side effects](https://img.shields.io/badge/private%20system-controlled%20mode-2f6f4f)
+![Status: public architecture edition](https://img.shields.io/badge/status-public%20architecture%20edition-555) ![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey) ![Private system: bounded desktop pilot](https://img.shields.io/badge/private%20system-bounded%20desktop%20pilot-2f6f4f)
 
 ![Agent Galaxy — IRIS delegating from the research agent to the analyst](screenshots/galaxy-delegation.png)
 
@@ -17,7 +16,22 @@ IRIS is designed to collect context from calendar, email, tasks, projects, relat
 
 ---
 
-> **Public architecture edition — updated 12 December 2026.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
+> **Public architecture edition — updated 21 December 2026.** This is the public architecture and engineering showcase of IRIS OS. The full system lives in a private monorepo, with personal integrations, production policies and private data. This edition documents how the system is designed and why, through re-authored docs, illustrative TypeScript contracts and fully synthetic examples. [More below](#public-repository-scope).
+
+## Current engineering status
+
+**20 December 2026 — bounded private desktop pilot; overall V0.1 qualification remains partial.**
+
+| Capability | Current evidence |
+| --- | --- |
+| Conversational workspace | Authenticated local desktop pilot; evidence-linked answers, persistent conversations and scoped context. |
+| Personal connectors | Signed-in read-only email and calendar queries exercised against authorized sources. Retrieved evidence is cited; external mutations remain disabled. |
+| Connection governance | Searchable connections catalogue, reconnect flows and effective access inspection; provider permissions and agent grants are enforced separately. |
+| POLARIS skills | Bounded procedures for email, calendar, briefing and research; skill selection, execution and validation are tracked separately. |
+| Local intelligence | Chat and embedding integration with [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) exercised. Independent live intelligence and full connector-suite qualification remain open. |
+| Latest qualification | The latest full live email/calendar test suites did not qualify because local inference admission refused requests. Subsequent source-level retrieval and answer-validation fixes are not yet installed in the recorded pilot. |
+
+These are developer-maintained, scoped observations, not independent evaluation or a claim of general autonomy. The public edition does not expose private source code, actual connector data or operational configuration.
 
 ## Why it exists
 
@@ -122,6 +136,8 @@ Actions are classified along two axes, **reversible vs irreversible** and **auto
 
 ## Human oversight
 
+Connection access is separate from action approval: the private pilot exposes effective access across provider permissions, account policy, specialist grants and gateway enforcement. A connection being present does not imply that every agent may use it.
+
 <img src="screenshots/galaxy-waiting-for-approval.png" alt="Approval request in the Agent Galaxy" width="720">
 
 Approvals are first-class state, not a log line. Each request shows what will happen, to whom, why, and the evidence behind it, with a "Why?" drill-down. Approvals are tied to a single run and to the exact proposal version, and they expire. A stale approval is never revived; the action has to be proposed again.
@@ -179,9 +195,9 @@ The full machine-readable version is in [`examples/`](examples/). Every name, ti
 
 ## Technical stack
 
-TypeScript monorepo (pnpm + Turborepo) · React + Vite UI · Fastify control plane · Zod runtime contracts · PostgreSQL (Kysely) durable storage with an in-memory adapter · Model Context Protocol (MCP) as the connector boundary · isolated Python multi-agent worker (CrewAI) · bounded local inference, with [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) as the shared infrastructure direction · LangGraph behind an experimental runtime seam (not in production) · Vitest and Playwright (including visual regression) · Vercel.
+TypeScript monorepo (pnpm + Turborepo) · React + Vite UI · Fastify control plane · Zod runtime contracts · PostgreSQL (Kysely) durable storage with an in-memory adapter · Model Context Protocol (MCP) as the connector boundary · isolated Python multi-agent worker (CrewAI) · bounded local inference through [HALO Control](https://github.com/RaulMermans/AMD-HALO-Control) for admitted chat and embedding requests · LangGraph behind an experimental runtime seam (not in production) · Vitest and Playwright (including visual regression) · Vercel.
 
-## Physical pilot baseline — 28 November 2026
+## Historical physical pilot baseline — 28 November 2026
 
 IRIS has progressed from a controlled architecture demonstrator to an authenticated, persistent private desktop pilot with real local model reasoning. Read-only research and governed memory have been exercised through the application; unrestricted external writes and autonomous operation are not enabled.
 
@@ -202,6 +218,7 @@ IRIS has progressed from a controlled architecture demonstrator to an authentica
 flowchart LR
   U[Ask IRIS] --> A[Authorized route admission]
   A --> R[Bounded local reasoning]
+  R -. admitted inference .-> HALO[HALO Control]
   A --> M[Specialist research mission]
   A --> C[Clarify or refuse]
   K[(Reviewed scoped memory)] -. historical context .-> R
@@ -213,11 +230,11 @@ flowchart LR
   S --> H
 ```
 
-The system separates model reasoning, evidence retrieval, memory admission and action authorization. A model cannot grant itself access or turn remembered content into verified evidence. The full runtime, rules, prompts, integrations and data remain private.
+The system separates model reasoning, evidence retrieval, memory admission and action authorization. HALO provides an admitted local inference boundary; IRIS retains its own agent policy, context authorization and workflow lifecycle. Durable background-job integration is specified but not implemented in the recorded IRIS milestone. A model cannot grant itself access or turn remembered content into verified evidence. The full runtime, rules, prompts, integrations and data remain private.
 
 Maturity by capability and current qualification limits: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md).
 
-### Engineering update — 11 December 2026
+### Historical engineering update — 11 December 2026
 
 The private implementation has progressed toward a more usable, evidence-aware conversational workspace.
 
